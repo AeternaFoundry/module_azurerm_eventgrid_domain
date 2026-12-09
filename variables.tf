@@ -29,6 +29,11 @@ Optional:
         - id (optional)
         - subject (optional)
         - topic (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -61,6 +66,12 @@ EOT
       id           = optional(string)
       subject      = optional(string)
       topic        = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
